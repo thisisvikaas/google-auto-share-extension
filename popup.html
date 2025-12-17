@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organization Auto-Share Settings</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      width: 320px;
+      padding: 20px;
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .header-text h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .header-text p {
+      font-size: 12px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .setting-group {
+      margin-bottom: 20px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .setting-description {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* Toggle Switch */
+    .toggle {
+      position: relative;
+      width: 48px;
+      height: 26px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 26px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .toggle input:checked + .toggle-slider {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    }
+
+    .toggle input:checked + .toggle-slider:before {
+      transform: translateX(22px);
+    }
+
+    /* Select Dropdown */
+    .select-wrapper {
+      position: relative;
+    }
+
+    select {
+      appearance: none;
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px 36px 10px 12px;
+      font-size: 14px;
+      color: #1a1a1a;
+      cursor: pointer;
+      min-width: 140px;
+      transition: all 0.2s;
+    }
+
+    select:hover {
+      border-color: #6366f1;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .select-wrapper::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 5px solid transparent;
+      border-top-color: #666;
+      pointer-events: none;
+    }
+
+    /* Status indicator */
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: #f0fdf4;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+
+    .status.disabled {
+      background: #fef2f2;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .status.disabled .status-dot {
+      background: #ef4444;
+    }
+
+    .status-text {
+      font-size: 13px;
+      color: #166534;
+    }
+
+    .status.disabled .status-text {
+      color: #991b1b;
+    }
+
+    /* Manual share button */
+    .manual-share-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: opacity 0.2s;
+    }
+
+    .manual-share-btn:hover {
+      opacity: 0.9;
+    }
+
+    .manual-share-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Auth status */
+    .auth-section {
+      padding: 12px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+
+    .auth-section p {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 10px;
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .auth-btn:hover {
+      background: #f9f9f9;
+      border-color: #6366f1;
+    }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e5e5;
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 11px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">O</div>
+    <div class="header-text">
+      <h1>Organization Auto-Share</h1>
+      <p>Share docs with your org automatically</p>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Auto-share enabled</div>
+        <div class="setting-description">Only shares NEW (untitled) documents</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="enabledToggle">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Access level</div>
+        <div class="setting-description">Permission for organization members</div>
+      </div>
+      <div class="select-wrapper">
+        <select id="accessLevel">
+          <option value="reader">Viewer</option>
+          <option value="commenter">Commenter</option>
+          <option value="writer">Editor</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="status" class="status">
+    <div class="status-dot"></div>
+    <span class="status-text">Auto-sharing is active</span>
+  </div>
+
+  <button id="manualShare" class="manual-share-btn">
+    Share current document with organization
+  </button>
+
+  <div class="auth-section">
+    <p>Connected to Google Drive</p>
+    <button id="authBtn" class="auth-btn">Re-authorize access</button>
+  </div>
+
+  <div class="footer">
+    <p>Auto-shares new documents only<br>Use manual button for existing docs</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
