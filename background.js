@@ -4,7 +4,7 @@
 const DEFAULT_SETTINGS = {
   enabled: true,
   accessLevel: 'writer', // 'reader', 'commenter', 'writer'
-  domain: 'example.com'
+  domain: 'everstage.com'
 };
 
 // Track processed files to avoid duplicate sharing

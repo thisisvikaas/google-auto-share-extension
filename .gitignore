@@ -20,3 +20,15 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+
+# Work-level rule symlinks (auto-loaded; canonical source in Work/.claude/rules)
+.claude/rules/claude-mem.md
+.claude/rules/confluence.md
+.claude/rules/conventions.md
+.claude/rules/github-accounts.md
+.claude/rules/n8n.md
+.claude/rules/portkey.md
+.claude/rules/secrets.md
+.claude/rules/slack.md
+.claude/rules/snowflake.md
+.claude/rules/trigger-dev.md
